@@ -1,0 +1,428 @@
+{
+  "name": "edw-copilot",
+  "displayName": "EDW Copilot",
+  "description": "AI-powered SQL optimization, analysis, and development assistant for Honeywell Enterprise Data Warehouse on Snowflake",
+  "version": "2.0.0",
+  "publisher": "honeywell-edw",
+  "repository": {
+    "type": "git",
+    "url": "https://github.honeywell.com/EDW/edw-copilot"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "SQL",
+    "Snowflake",
+    "AI",
+    "Optimization",
+    "Data Engineering"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension-minimal.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "edwCopilot.analyzeQuery",
+        "title": "EDW Copilot: Analyze SQL Query",
+        "icon": "$(search)"
+      },
+      {
+        "command": "edwCopilot.analyzeSelection",
+        "title": "EDW Copilot: Analyze Selection",
+        "icon": "$(search)"
+      },
+      {
+        "command": "edwCopilot.optimizeQuery",
+        "title": "EDW Copilot: Optimize SQL Query",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "edwCopilot.optimizeSelection",
+        "title": "EDW Copilot: Optimize Selection",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "edwCopilot.formatSQL",
+        "title": "EDW Copilot: Format SQL",
+        "icon": "$(code)"
+      },
+      {
+        "command": "edwCopilot.formatSelection",
+        "title": "EDW Copilot: Format Selection",
+        "icon": "$(code)"
+      },
+      {
+        "command": "edwCopilot.connect",
+        "title": "EDW Copilot: Connect to Snowflake",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "edwCopilot.disconnect",
+        "title": "EDW Copilot: Disconnect from Snowflake",
+        "icon": "$(debug-disconnect)"
+      },
+      {
+        "command": "edwCopilot.connectionStatus",
+        "title": "EDW Copilot: Show Connection Status",
+        "icon": "$(info)"
+      },
+      {
+        "command": "edwCopilot.selectDatabase",
+        "title": "EDW Copilot: Select Database",
+        "icon": "$(database)"
+      },
+      {
+        "command": "edwCopilot.selectSchema",
+        "title": "EDW Copilot: Select Schema",
+        "icon": "$(symbol-namespace)"
+      },
+      {
+        "command": "edwCopilot.selectWarehouse",
+        "title": "EDW Copilot: Select Warehouse",
+        "icon": "$(server)"
+      },
+      {
+        "command": "edwCopilot.showAssistant",
+        "title": "EDW Copilot: Show AI Assistant",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "edwCopilot.askQuestion",
+        "title": "EDW Copilot: Ask a Question",
+        "icon": "$(question)"
+      },
+      {
+        "command": "edwCopilot.explainSQL",
+        "title": "EDW Copilot: Explain SQL",
+        "icon": "$(info)"
+      },
+      {
+        "command": "edwCopilot.generateSQL",
+        "title": "EDW Copilot: Generate SQL",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "edwCopilot.suggestFix",
+        "title": "EDW Copilot: Suggest Fixes",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "edwCopilot.executeQuery",
+        "title": "EDW Copilot: Execute Query",
+        "icon": "$(play)"
+      },
+      {
+        "command": "edwCopilot.executeSelection",
+        "title": "EDW Copilot: Execute Selection",
+        "icon": "$(play)"
+      },
+      {
+        "command": "edwCopilot.executeAtCursor",
+        "title": "EDW Copilot: Execute Query at Cursor",
+        "icon": "$(play)"
+      },
+      {
+        "command": "edwCopilot.refreshRecommendations",
+        "title": "EDW Copilot: Refresh Recommendations",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "edwCopilot.clearRecommendations",
+        "title": "EDW Copilot: Clear Recommendations",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "edwCopilot.applyAllFixes",
+        "title": "EDW Copilot: Apply All Fixes",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "edwCopilot.optimizeByQueryId",
+        "title": "EDW Copilot: Optimize Query by Query ID",
+        "icon": "$(history)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorLangId == sql || editorLangId == snowflake-sql",
+          "command": "edwCopilot.analyzeQuery",
+          "group": "edwCopilot@1"
+        },
+        {
+          "when": "editorLangId == sql || editorLangId == snowflake-sql",
+          "command": "edwCopilot.optimizeQuery",
+          "group": "edwCopilot@2"
+        },
+        {
+          "when": "editorLangId == sql || editorLangId == snowflake-sql",
+          "command": "edwCopilot.formatSQL",
+          "group": "edwCopilot@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "when": "editorLangId == sql || editorLangId == snowflake-sql",
+          "command": "edwCopilot.optimizeQuery",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "edwCopilot.analyzeQuery",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a",
+        "when": "editorLangId == sql || editorLangId == snowflake-sql"
+      },
+      {
+        "command": "edwCopilot.optimizeQuery",
+        "key": "ctrl+shift+o",
+        "mac": "cmd+shift+o",
+        "when": "editorLangId == sql || editorLangId == snowflake-sql"
+      },
+      {
+        "command": "edwCopilot.formatSQL",
+        "key": "ctrl+shift+f",
+        "mac": "cmd+shift+f",
+        "when": "editorLangId == sql || editorLangId == snowflake-sql"
+      },
+      {
+        "command": "edwCopilot.showAssistant",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a"
+      },
+      {
+        "command": "edwCopilot.optimizeByQueryId",
+        "key": "ctrl+shift+q",
+        "mac": "cmd+shift+q"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "edwCopilot",
+          "title": "EDW Copilot",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "edwCopilot": [
+        {
+          "type": "webview",
+          "id": "edwCopilot.assistant",
+          "name": "AI Assistant",
+          "icon": "$(comment-discussion)",
+          "contextualTitle": "EDW Copilot Assistant"
+        },
+        {
+          "id": "edwCopilot.recommendations",
+          "name": "Recommendations",
+          "icon": "$(lightbulb)",
+          "contextualTitle": "SQL Recommendations"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "EDW Copilot",
+      "properties": {
+        "edwCopilot.snowflake.account": {
+          "type": "string",
+          "default": "",
+          "description": "Snowflake account identifier (e.g., xy12345.us-east-1)"
+        },
+        "edwCopilot.snowflake.warehouse": {
+          "type": "string",
+          "default": "EDW_DEV_WH",
+          "description": "Default Snowflake warehouse"
+        },
+        "edwCopilot.snowflake.database": {
+          "type": "string",
+          "default": "EDW_DEV",
+          "description": "Default Snowflake database"
+        },
+        "edwCopilot.snowflake.schema": {
+          "type": "string",
+          "default": "PUBLIC",
+          "description": "Default Snowflake schema"
+        },
+        "edwCopilot.snowflake.role": {
+          "type": "string",
+          "default": "EDW_DEVELOPER",
+          "description": "Default Snowflake role"
+        },
+        "edwCopilot.auth.snowflake.oauthClientId": {
+          "type": "string",
+          "default": "",
+          "description": "Azure AD OAuth client ID for Snowflake"
+        },
+        "edwCopilot.auth.snowflake.oauthTokenEndpoint": {
+          "type": "string",
+          "default": "",
+          "description": "Azure AD OAuth token endpoint"
+        },
+        "edwCopilot.auth.snowflake.oauthScope": {
+          "type": "string",
+          "default": "",
+          "description": "OAuth scope for Snowflake"
+        },
+        "edwCopilot.localLlama.endpoint": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Local Llama/Ollama API endpoint"
+        },
+        "edwCopilot.localLlama.model": {
+          "type": "string",
+          "default": "codellama:13b",
+          "description": "Local Llama model to use"
+        },
+        "edwCopilot.chunking.maxLinesPerChunk": {
+          "type": "number",
+          "default": 2000,
+          "description": "Maximum lines per chunk for large file analysis"
+        },
+        "edwCopilot.chunking.overlapLines": {
+          "type": "number",
+          "default": 100,
+          "description": "Overlap lines between chunks for context"
+        },
+        "edwCopilot.cortexAgent.model": {
+          "type": "string",
+          "default": "claude-3-5-sonnet",
+          "enum": [
+            "claude-3-5-sonnet",
+            "llama3.1-70b",
+            "mistral-large",
+            "mixtral-8x7b"
+          ],
+          "description": "Model to use for Cortex Agent query optimization"
+        },
+        "edwCopilot.cortexAgent.timeout": {
+          "type": "number",
+          "default": 120000,
+          "description": "Timeout for Cortex Agent requests (milliseconds)"
+        },
+        "edwCopilot.queryOptimization.includeLineageByDefault": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include data lineage (ACCESS_HISTORY) in optimization context by default"
+        },
+        "edwCopilot.queryOptimization.aggressiveByDefault": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable aggressive optimization mode by default"
+        },
+        "edwCopilot.analysis.autoDetectSensitivity": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically detect data sensitivity level"
+        },
+        "edwCopilot.analysis.defaultSensitivity": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted"
+          ],
+          "default": "internal",
+          "description": "Default data sensitivity level"
+        },
+        "edwCopilot.formatting.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable SQLFluff formatting on save"
+        },
+        "edwCopilot.formatting.dialect": {
+          "type": "string",
+          "default": "snowflake",
+          "description": "SQL dialect for formatting"
+        },
+        "edwCopilot.standards.enforceOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Block save if Honeywell standards violations found"
+        },
+        "edwCopilot.standards.showInlineWarnings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline warnings for standards violations"
+        },
+        "edwCopilot.telemetry.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Send anonymous usage telemetry"
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "snowflake-sql",
+        "aliases": [
+          "Snowflake SQL",
+          "snowflake"
+        ],
+        "extensions": [
+          ".sql",
+          ".sf.sql",
+          ".snow.sql"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.js",
+    "build:watch": "node esbuild.js --watch",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "lint:fix": "eslint src --ext ts --fix",
+    "test": "node ./out/test/runTest.js",
+    "test:unit": "jest --testPathPattern=unit",
+    "test:integration": "jest --testPathPattern=integration",
+    "test:coverage": "jest --coverage",
+    "package": "npm run build && vsce package",
+    "publish": "npm run build && vsce publish"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/jest": "^29.5.11",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.10.5",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@vscode/test-electron": "^2.3.8",
+    "@vscode/vsce": "^2.22.0",
+    "esbuild": "^0.19.0",
+    "eslint": "^8.56.0",
+    "glob": "^10.3.10",
+    "jest": "^29.7.0",
+    "mocha": "^10.2.0",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "snowflake-sdk": "^1.9.0"
+  },
+  "extensionDependencies": [],
+  "badges": [
+    {
+      "url": "https://img.shields.io/badge/Snowflake-Ready-blue",
+      "href": "https://www.snowflake.com/",
+      "description": "Snowflake Ready"
+    }
+  ]
+}

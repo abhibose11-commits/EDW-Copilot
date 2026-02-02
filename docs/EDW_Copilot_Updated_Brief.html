@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDW Copilot - Director Brief</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #1a1a2e;
+            color: #fff;
+        }
+        .slide {
+            width: 100%;
+            min-height: 100vh;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            page-break-after: always;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-bottom: 4px solid #e94560;
+        }
+        .slide-title {
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .logo {
+            font-size: 14px;
+            color: #e94560;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        h1 {
+            font-size: 56px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        h2 {
+            font-size: 36px;
+            font-weight: 400;
+            margin-bottom: 30px;
+            color: #e94560;
+        }
+        h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 20px 0 15px 0;
+            color: #ff6b6b;
+        }
+        .subtitle {
+            font-size: 24px;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+        }
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        .three-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+        }
+        .four-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 30px;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .card-highlight {
+            background: linear-gradient(135deg, rgba(233,69,96,0.2) 0%, rgba(255,107,107,0.1) 100%);
+            border: 1px solid #e94560;
+        }
+        .metric {
+            text-align: center;
+            padding: 20px;
+        }
+        .metric-value {
+            font-size: 48px;
+            font-weight: 700;
+            color: #e94560;
+        }
+        .metric-label {
+            font-size: 14px;
+            color: #a0a0a0;
+            margin-top: 10px;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #e94560;
+        }
+        .flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 30px 0;
+        }
+        .flow-step {
+            background: rgba(233,69,96,0.2);
+            border: 1px solid #e94560;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            flex: 1;
+            margin: 0 10px;
+        }
+        .flow-arrow {
+            font-size: 24px;
+            color: #e94560;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .table th, .table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .table th {
+            background: rgba(233,69,96,0.2);
+            color: #e94560;
+            font-weight: 600;
+        }
+        .highlight {
+            color: #e94560;
+            font-weight: 600;
+        }
+        .tag {
+            display: inline-block;
+            background: #e94560;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-right: 8px;
+        }
+        .tag-green {
+            background: #00d26a;
+        }
+        .tag-blue {
+            background: #0095ff;
+        }
+        .tag-orange {
+            background: #ff9500;
+        }
+        .footer {
+            margin-top: auto;
+            padding-top: 30px;
+            font-size: 14px;
+            color: #666;
+            display: flex;
+            justify-content: space-between;
+        }
+        .code {
+            background: #0d1117;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            border: 1px solid #30363d;
+        }
+        .architecture-box {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .architecture-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 15px 0;
+        }
+        @media print {
+            .slide {
+                page-break-after: always;
+                min-height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SLIDE 1: Title -->
+<div class="slide slide-title">
+    <div class="header">
+        <div class="logo">HONEYWELL</div>
+    </div>
+    <div class="content" style="justify-content: center; align-items: center; text-align: center;">
+        <h1>EDW Copilot</h1>
+        <p class="subtitle">AI-Powered SQL Development Assistant</p>
+        <p style="font-size: 20px; color: #fff; margin-top: 20px;">
+            Complementing GitHub Copilot with Snowflake-Specific Intelligence
+        </p>
+        <p style="margin-top: 60px; color: #a0a0a0;">
+            Enterprise Data Warehouse Team | February 2026
+        </p>
+    </div>
+</div>
+
+<!-- SLIDE 2: The Gap -->
+<div class="slide">
+    <div class="header">
+        <div class="logo">HONEYWELL</div>
+        <div>EDW Copilot</div>
+    </div>
+    <h2>The Gap: What GitHub Copilot Can't Do</h2>
+    <p class="subtitle">We have GitHub Copilot — great for general coding. But for SQL/Snowflake, we face:</p>
+
+    <div class="four-column" style="margin-top: 40px;">
+        <div class="card">
+            <div class="metric">
+                <div class="metric-value">0</div>
+                <div class="metric-label">Snowflake Expertise</div>
+            </div>
+            <p style="text-align: center; color: #a0a0a0; font-size: 14px;">
+                No clustering, partitioning, or warehouse optimization knowledge
+            </p>
+        </div>
+        <div class="card">
+            <div class="metric">
+                <div class="metric-value">8.2</div>
+                <div class="metric-label">Avg Violations/PR</div>
+            </div>
+            <p style="text-align: center; color: #a0a0a0; font-size: 14px;">
+                Honeywell naming & standards violations caught in code review
+            </p>
+        </div>
+        <div class="card">
+            <div class="metric">
+                <div class="metric-value">Blind</div>
+                <div class="metric-label">To Execution Data</div>
+            </div>
+            <p style="text-align: center; color: #a0a0a0; font-size: 14px;">
+                No access to query history, execution plans, or actual costs
+            </p>
+        </div>
+        <div class="card">
+            <div class="metric">
+                <div class="metric-value">$$$</div>
+                <div class="metric-label">Credit Overruns</div>
+            </div>
+            <p style="text-align: center; color: #a0a0a0; font-size: 14px;">
+                Unoptimized queries burning warehouse credits unnecessarily
+            </p>
+        </div>
+    </div>
+
+    <div class="card card-highlight" style="margin-top: 40px; text-align: center;">
+        <p style="font-size: 20px;">
+            <strong>Need:</strong> A specialized SQL layer that works <span class="highlight">WITH</span> GitHub Copilot, not instead of it
+        </p>
+    </div>
+</div>
+
+<!-- SLIDE 3: Complementary Tools -->
+<div class="slide">
+    <div class="header">
+        <div class="logo">HONEYWELL</div>
+        <div>EDW Copilot</div>
+    </div>
+    <h2>Complementary Tools, Not Competing</h2>
+
+    <div class="two-column" style="margin-top: 30px;">
+        <div class="card">
+            <h3>GitHub Copilot <span class="tag tag-green">Already Have</span></h3>
+            <ul>
+                <li>General code completion</li>
+                <li>Python, JavaScript, etc.</li>
+                <li>Boilerplate generation</li>
+                <li>Basic SQL syntax</li>
+            </ul>
+        </div>
+        <div class="card card-highlight">
+            <h3>EDW Copilot <span class="tag">Proposed</span></h3>
+            <ul>
+                <li>Snowflake-specific optimization</li>
+                <li>Query cost & execution analysis</li>
+                <li>Honeywell standards enforcement</li>
+                <li><strong>Query ID optimization</strong> (actual metrics)</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3 style="margin-top: 40px;">LLM Providers</h3>
+    <div class="three-column">
+        <div class="card">
+            <p class="highlight">Snowflake Cortex</p>
+            <p style="font-size: 14px; color: #a0a0a0;">Primary - Llama 3.1 70B</p>
+            <p style="font-size: 14px;">Runs inside Snowflake, uses existing license</p>
+        </div>
+        <div class="card">
+            <p class="highlight">Local Ollama</p>
+            <p style="font-size: 14px; color: #a0a0a0;">Privacy - CodeLlama 13B</p>
+            <p style="font-size: 14px;">Runs on-prem, works offline</p>
+        </div>
+        <div class="card">
+            <p class="highlight">Claude (Future)</p>
+            <p style="font-size: 14px; color: #a0a0a0;">Fallback - Claude 3.5</p>
+            <p style="font-size: 14px;">Anthropic API for advanced reasoning</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <span>GitHub Copilot handles general coding • EDW Copilot handles SQL optimization & compliance</span>
+    </div>
+</div>
+
+<!-- SLIDE 4: Key Features -->
+<div class="slide">
+    <div class="header">
+        <div class="logo">HONEYWELL</div>
+        <div>EDW Copilot</div>
+    </div>
+    <h2>Key Features Implemented</h2>
+
+    <div class="three-column" style="margin-top: 30px;">
+        <div class="card">
+            <h3>1. Standards Checking</h3>
+            <p><span class="tag tag-green">Complete</span></p>
+            <ul style="margin-top: 15px;">
+                <li>Real-time inline diagnostics</li>
+                <li>Honeywell naming conventions</li>
+                <li>Required audit columns</li>
+                <li>SQL best practices</li>
+            </ul>
+            <p style="margin-top: 15px; color: #a0a0a0; font-size: 14px;">
+                Keyboard: <strong>Ctrl+Shift+A</strong>
+            </p>
+        </div>
+        <div class="card">
+            <h3>2. AI Optimization</h3>
+            <p><span class="tag tag-green">Complete</span></p>
+            <ul style="margin-top: 15px;">
+                <li>LLM-powered suggestions</li>
+                <li>Performance recommendations</li>
+                <li>Query explanation</li>
+                <li>Diff view for changes</li>
+            </ul>
+            <p style="margin-top: 15px; color: #a0a0a0; font-size: 14px;">
+                Keyboard: <strong>Ctrl+Shift+O</strong>
+            </p>
+        </div>
+        <div class="card card-highlight">
+            <h3>3. Query ID Optimization</h3>
+            <p><span class="tag">NEW</span></p>
+            <ul style="margin-top: 15px;">
+                <li>Uses ACTUAL execution metrics</li>
+                <li>Bytes scanned, partitions, spilling</li>
+                <li>Data lineage (Enterprise)</li>
+                <li>Root cause analysis</li>
+            </ul>
+            <p style="margin-top: 15px; color: #a0a0a0; font-size: 14px;">
+                Keyboard: <strong>Ctrl+Shift+Q</strong>
+            </p>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 40px;">
+        <h3>Query ID Optimization: Data-Driven Insights</h3>
+        <div class="flow">
+            <div class="flow-step">
+                <strong>Query ID</strong><br>
+                <small>User input</small>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">
+                <strong>QUERY_HISTORY</strong><br>
+                <small>Execution metrics</small>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">
+                <strong>ACCESS_HISTORY</strong><br>
+                <small>Data lineage</small>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">
+                <strong>Cortex Agent</strong><br>
+                <small>AI analysis</small>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-step">
+                <strong>Recommendations</strong><br>
+                <small>+ Optimized SQL</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 5: How Query ID Optimization Works -->
+<div class="slide">
+    <div class="header">
+        <div class="logo">HONEYWELL</div>
+        <div>EDW Copilot</div>
+    </div>
+    <h2>Query ID Optimization: The Innovation</h2>
+    <p class="subtitle">Optimize queries using REAL execution data, not just static analysis</p>
+
+    <div class="two-column" style="margin-top: 30px;">
+        <div>
+            <h3>Metrics Extracted from QUERY_HISTORY</h3>
+            <table class="table">
+                <tr>
+                    <th>Metric</th>
+                    <th>Insight</th>
+                </tr>
+                <tr>
+                    <td>Total Elapsed Time</td>
+                    <td>Overall performance</td>
+                </tr>
+                <tr>
+                    <td>Bytes Scanned</td>
+                    <td>Data volume processed</td>
+                </tr>
+                <tr>
+                    <td>Partitions Scanned/Total</td>
+                    <td>Pruning effectiveness</td>
+                </tr>
+                <tr>
+                    <td>Bytes Spilled</td>
+                    <td>Memory pressure</td>
+                </tr>
+                <tr>
+                    <td>Cache Hit Rate</td>
+                    <td>Cache efficiency</td>
+                </tr>
+            </table>
+        </div>
+        <div>
+            <h3>Example Output</h3>
+            <div class="code">
+<pre style="color: #e6e6e6;">
+<span style="color: #e94560;">## Root Cause Analysis</span>
+Query scanning 92% of partitions
+→ Poor partition pruning
+512MB spilling to storage
+→ Warehouse undersized
+
+<span style="color: #e94560;">## Recommendations</span>
+1. Add CLUSTER BY on order_date
+2. Move date filter earlier
+3. Consider LARGE warehouse
+
+<span style="color: #e94560;">## Expected Impact</span>
+• 60-70% reduction in scan
+• 3-4x speedup
+</pre>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 30px;">
+        <h3>Dual-Source Approach for Fast UX</h3>
+        <div class="two-column">
+            <div>
+                <p><span class="tag tag-green">Try First</span> <strong>QUERY_HISTORY_BY_SESSION()</strong></p>
+                <p style="color: #a0a0a0; font-size: 14px;">Instant access to current session queries</p>
+            </div>
+            <div>
+                <p><span class="tag tag-orange">Fallback</span> <strong>ACCOUNT_USAGE.QUERY_HISTORY</strong></p>
+                <p style="color: #a0a0a0; font-size: 14px;">45-min latency, but 365 days of history</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 6: Architecture -->
+<div class="slide">
+    <div class="header">
+        <div class="logo">HONEYWELL</div>
+        <div>EDW Copilot</div>
+    </div>
+    <h2>Technical Architecture</h2>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <div class="architecture-box" style="background: rgba(233,69,96,0.2); border-color: #e94560;">
+            <strong>VS Code Extension</strong>
+        </div>
+
+        <div class="architecture-row">
+            <div class="architecture-box">UI Layer<br><small>Webview, Sidebar, Status Bar</small></div>
+            <div class="architecture-box">Command Layer<br><small>Analyze, Optimize, Query ID</small></div>
+        </div>
+
+        <div class="architecture-row">
+            <div class="architecture-box">Standards Checker<br><small>SQLFluff rules</small></div>
+            <div class="architecture-box">Query Analyzer<br><small>Complexity scoring</small></div>
+            <div class="architecture-box">Query Metadata Service<br><small>QUERY_HISTORY access</small></div>
+        </div>
+
+        <div class="architecture-box" style="background: rgba(0,149,255,0.2); border-color: #0095ff;">
+            <strong>LLM Gateway</strong> — Provider routing, caching, chunking
+        </div>
+
+        <div class="architecture-row">
+            <div class="architecture-box" style="border-color: #00d26a;">
+                <strong>Cortex</strong><br>
+                <small>Primary (in-Snowflake)</small>
+            </div>
+            <div class="architecture-box" style="border-color: #00d26a;">
+                <strong>Cortex Agent</strong><br>
+                <small>Query optimization</small>
+            </div>
+            <div class="architecture-box" style="border-color: #ff9500;">
+                <strong>Ollama</strong><br>
+                <small>Local/offline</small>
+            </div>
+            <div class="architecture-box" style="border-color: #a0a0a0;">
+                <strong>Claude</strong><br>
+                <small>Future fallback</small>
+            </div>
+        </div>
+
+        <div class="architecture-box" style="background: rgba(0,210,106,0.2); border-color: #00d26a;">
+            <strong>Snowflake</strong> — Connection, Query Execution, Metadata
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 7: Current Status -->
+<div class="slide">
+    <div class="header">
+        <div class="logo">HONEYWELL</div>
+        <div>EDW Copilot</div>
+    </div>
+    <h2>Current Status & Roadmap</h2>
+
+    <div class="two-column" style="margin-top: 30px;">
+        <div>
+            <h3>Implemented <span class="tag tag-green">Complete</span></h3>
+            <table class="table">
+                <tr><td>Standards Checking</td><td style="color: #00d26a;">✓</td></tr>
+                <tr><td>Inline Diagnostics</td><td style="color: #00d26a;">✓</td></tr>
+                <tr><td>Recommendations Panel</td><td style="color: #00d26a;">✓</td></tr>
+                <tr><td>LLM Gateway (Multi-provider)</td><td style="color: #00d26a;">✓</td></tr>
+                <tr><td>Cortex Integration</td><td style="color: #00d26a;">✓</td></tr>
+                <tr><td>Ollama Integration</td><td style="color: #00d26a;">✓</td></tr>
+                <tr><td>Query ID Optimization</td><td style="color: #00d26a;">✓</td></tr>
+            </table>
+        </div>
+        <div>
+            <h3>In Progress <span class="tag tag-orange">Pending</span></h3>
+            <table class="table">
+                <tr><td>Full Snowflake Connection</td><td style="color: #ff9500;">URI fix needed</td></tr>
+                <tr><td>Assistant Webview UI</td><td style="color: #ff9500;">Needs connection</td></tr>
+                <tr><td>Unit Tests</td><td style="color: #ff9500;">To be added</td></tr>
+                <tr><td>Security Hardening</td><td style="color: #ff9500;">SQL injection fix</td></tr>
+            </table>
+
+            <h3 style="margin-top: 30px;">Future <span class="tag tag-blue">Planned</span></h3>
+            <table class="table">
+                <tr><td>Query History UI</td><td>P2</td></tr>
+                <tr><td>Batch Optimization</td><td>P2</td></tr>
+                <tr><td>Cost Estimation</td><td>P3</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 8: Investment & Value -->
+<div class="slide">
+    <div class="header">
+        <div class="logo">HONEYWELL</div>
+        <div>EDW Copilot</div>
+    </div>
+    <h2>Expected Value & Investment</h2>
+
+    <div class="four-column" style="margin-top: 40px;">
+        <div class="card" style="text-align: center;">
+            <div class="metric-value">40%</div>
+            <div class="metric-label">Faster SQL Development</div>
+            <p style="font-size: 14px; color: #a0a0a0; margin-top: 10px;">AI-assisted query writing and optimization</p>
+        </div>
+        <div class="card" style="text-align: center;">
+            <div class="metric-value">60%</div>
+            <div class="metric-label">Fewer Standards Violations</div>
+            <p style="font-size: 14px; color: #a0a0a0; margin-top: 10px;">Automated enforcement in IDE</p>
+        </div>
+        <div class="card" style="text-align: center;">
+            <div class="metric-value">30%</div>
+            <div class="metric-label">Credit Savings</div>
+            <p style="font-size: 14px; color: #a0a0a0; margin-top: 10px;">Optimized queries = less compute</p>
+        </div>
+        <div class="card" style="text-align: center;">
+            <div class="metric-value">200+</div>
+            <div class="metric-label">Engineers Impacted</div>
+            <p style="font-size: 14px; color: #a0a0a0; margin-top: 10px;">EDW team productivity boost</p>
+        </div>
+    </div>
+
+    <h3 style="margin-top: 40px;">Investment Required</h3>
+    <table class="table">
+        <tr>
+            <th>Resource</th>
+            <th>Requirement</th>
+            <th>Cost</th>
+        </tr>
+        <tr>
+            <td>Development</td>
+            <td>1 FTE Lead + 0.5 FTE QA (6 months)</td>
+            <td>Internal</td>
+        </tr>
+        <tr>
+            <td>Snowflake Cortex</td>
+            <td>Existing license</td>
+            <td>$0</td>
+        </tr>
+        <tr>
+            <td>Local Ollama VM</td>
+            <td>Existing dev server</td>
+            <td>$0</td>
+        </tr>
+        <tr>
+            <td>External APIs (Future)</td>
+            <td>Claude fallback</td>
+            <td>~$200/mo</td>
+        </tr>
+        <tr style="background: rgba(233,69,96,0.1);">
+            <td><strong>Total Annual</strong></td>
+            <td></td>
+            <td><strong>~$2,400/year</strong></td>
+        </tr>
+    </table>
+</div>
+
+<!-- SLIDE 9: Discussion Points -->
+<div class="slide">
+    <div class="header">
+        <div class="logo">HONEYWELL</div>
+        <div>EDW Copilot</div>
+    </div>
+    <h2>Discussion Points</h2>
+
+    <div class="two-column" style="margin-top: 30px;">
+        <div class="card">
+            <h3>Technical Decisions Needed</h3>
+            <ul>
+                <li><strong>Full vs Minimal Extension?</strong><br>
+                    <small style="color: #a0a0a0;">Full has more features but needs URI bug fix</small></li>
+                <li><strong>Cortex Complete vs Agent?</strong><br>
+                    <small style="color: #a0a0a0;">Simple prompts vs multi-step reasoning</small></li>
+                <li><strong>Default LLM Provider?</strong><br>
+                    <small style="color: #a0a0a0;">Cortex (cloud) vs Ollama (local)</small></li>
+                <li><strong>45-min ACCOUNT_USAGE latency?</strong><br>
+                    <small style="color: #a0a0a0;">Acceptable for production use?</small></li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Questions for the Team</h3>
+            <ul>
+                <li>Do all teams have <strong>Enterprise Edition</strong>?<br>
+                    <small style="color: #a0a0a0;">Required for ACCESS_HISTORY</small></li>
+                <li>What's the <strong>security review process</strong>?<br>
+                    <small style="color: #a0a0a0;">SQL injection fix needed</small></li>
+                <li>Who are <strong>pilot users</strong> for beta?<br>
+                    <small style="color: #a0a0a0;">2-3 developers for initial testing</small></li>
+                <li><strong>Timeline</strong> for production deployment?<br>
+                    <small style="color: #a0a0a0;">Need to plan testing cycles</small></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card card-highlight" style="margin-top: 30px;">
+        <h3>Recommended Next Steps</h3>
+        <div class="three-column">
+            <div>
+                <p><span class="tag">Week 1-2</span></p>
+                <p>Fix URI errors</p>
+                <p style="font-size: 14px; color: #a0a0a0;">Enable full extension</p>
+            </div>
+            <div>
+                <p><span class="tag tag-blue">Week 3-4</span></p>
+                <p>Add unit tests</p>
+                <p style="font-size: 14px; color: #a0a0a0;">Security hardening</p>
+            </div>
+            <div>
+                <p><span class="tag tag-green">Week 5-6</span></p>
+                <p>Pilot with 2-3 devs</p>
+                <p style="font-size: 14px; color: #a0a0a0;">Collect feedback</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 10: The Ask -->
+<div class="slide slide-title">
+    <div class="header">
+        <div class="logo">HONEYWELL</div>
+        <div>EDW Copilot</div>
+    </div>
+    <div class="content" style="justify-content: center; align-items: center;">
+        <h2 style="color: #fff; font-size: 48px;">The Ask</h2>
+        <p style="font-size: 24px; margin-top: 30px;">Approval to proceed with Phase 1 completion and pilot deployment</p>
+
+        <div class="two-column" style="margin-top: 50px; max-width: 900px;">
+            <div class="card">
+                <h3>What We Need</h3>
+                <ul>
+                    <li>1 FTE allocation for 6-month dev cycle</li>
+                    <li>Access to Snowflake Cortex (existing)</li>
+                    <li>VM for Local Ollama (existing dev server)</li>
+                    <li>2-3 pilot users for beta testing</li>
+                </ul>
+            </div>
+            <div class="card card-highlight">
+                <h3>What You Get</h3>
+                <ul>
+                    <li>SQL productivity boost for 200+ engineers</li>
+                    <li>Automated Honeywell standards compliance</li>
+                    <li>Data-driven query optimization</li>
+                    <li>Showcase for VP-level innovation</li>
+                </ul>
+            </div>
+        </div>
+
+        <p style="margin-top: 60px; font-size: 18px; color: #a0a0a0;">
+            Questions? • Abhi, EDW Team Lead
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

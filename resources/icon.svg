@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a5f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0d2137;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00b4d8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0077b6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="url(#bg)" stroke="#00b4d8" stroke-width="2"/>
+
+  <!-- Snowflake symbol (representing Snowflake DB) -->
+  <g fill="none" stroke="url(#accent)" stroke-width="3" stroke-linecap="round">
+    <!-- Vertical line -->
+    <line x1="64" y1="24" x2="64" y2="54"/>
+    <line x1="64" y1="74" x2="64" y2="104"/>
+
+    <!-- Top branches -->
+    <line x1="64" y1="24" x2="54" y2="34"/>
+    <line x1="64" y1="24" x2="74" y2="34"/>
+
+    <!-- Bottom branches -->
+    <line x1="64" y1="104" x2="54" y2="94"/>
+    <line x1="64" y1="104" x2="74" y2="94"/>
+
+    <!-- Left diagonal -->
+    <line x1="30" y1="44" x2="54" y2="56"/>
+    <line x1="74" y1="72" x2="98" y2="84"/>
+
+    <!-- Left diagonal branches -->
+    <line x1="30" y1="44" x2="30" y2="56"/>
+    <line x1="30" y1="44" x2="42" y2="44"/>
+
+    <!-- Right diagonal branches -->
+    <line x1="98" y1="84" x2="98" y2="72"/>
+    <line x1="98" y1="84" x2="86" y2="84"/>
+
+    <!-- Right diagonal -->
+    <line x1="98" y1="44" x2="74" y2="56"/>
+    <line x1="54" y1="72" x2="30" y2="84"/>
+
+    <!-- Right diagonal branches -->
+    <line x1="98" y1="44" x2="98" y2="56"/>
+    <line x1="98" y1="44" x2="86" y2="44"/>
+
+    <!-- Left bottom branches -->
+    <line x1="30" y1="84" x2="30" y2="72"/>
+    <line x1="30" y1="84" x2="42" y2="84"/>
+  </g>
+
+  <!-- Center AI glow -->
+  <circle cx="64" cy="64" r="12" fill="#00b4d8" opacity="0.8"/>
+  <circle cx="64" cy="64" r="8" fill="#ffffff"/>
+
+  <!-- SQL text hint -->
+  <text x="64" y="68" text-anchor="middle" font-family="monospace" font-size="10" font-weight="bold" fill="#0d2137">AI</text>
+</svg>

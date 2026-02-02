@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDW Copilot v2.0 Architecture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 40px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #00d4ff, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+        .architecture {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .layer {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .layer-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            margin-bottom: 16px;
+        }
+        .components {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .component {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 180px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .component:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.2);
+        }
+        .component.active {
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+        }
+        .component-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .component-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .component-desc {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+        .arrow {
+            text-align: center;
+            color: #00d4ff;
+            font-size: 1.5rem;
+            margin: 10px 0;
+        }
+        .detail-panel {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 30px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            display: none;
+        }
+        .detail-panel.visible {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .detail-title {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: #00d4ff;
+        }
+        .detail-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .detail-section h4 {
+            color: #7c3aed;
+            margin-bottom: 8px;
+        }
+        .detail-section ul {
+            list-style: none;
+        }
+        .detail-section li {
+            padding: 4px 0;
+            color: #cbd5e1;
+        }
+        .detail-section li::before {
+            content: "→ ";
+            color: #00d4ff;
+        }
+        .provider-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .provider {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+        .provider.primary {
+            border-color: #10b981;
+        }
+        .provider.secondary {
+            border-color: #f59e0b;
+        }
+        .provider.fallback {
+            border-color: #6366f1;
+        }
+        .provider.restricted {
+            border-color: #ef4444;
+        }
+        .provider-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 8px;
+        }
+        .provider.primary .provider-label { background: #10b981; }
+        .provider.secondary .provider-label { background: #f59e0b; color: #000; }
+        .provider.fallback .provider-label { background: #6366f1; }
+        .provider.restricted .provider-label { background: #ef4444; }
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        .flow-step {
+            text-align: center;
+            flex: 1;
+        }
+        .flow-step-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00d4ff, #7c3aed);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 1.5rem;
+        }
+        .flow-arrow {
+            color: #00d4ff;
+            font-size: 2rem;
+        }
+        .legend {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid #10b981;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <h1>EDW Copilot v2.0</h1>
+    <p class="subtitle">AI-Powered SQL Development Assistant for Honeywell EDW</p>
+
+    <div class="architecture">
+        <!-- VS Code Extension Layer -->
+        <div class="layer">
+            <div class="layer-title">🖥️ VS Code Extension</div>
+            <div class="components">
+                <div class="component" onclick="showDetail('editor')">
+                    <div class="component-icon">📝</div>
+                    <div class="component-name">SQL Editor</div>
+                    <div class="component-desc">Syntax highlighting & IntelliSense</div>
+                </div>
+                <div class="component" onclick="showDetail('standards')">
+                    <div class="component-icon">✅</div>
+                    <div class="component-name">Standards Checker</div>
+                    <div class="component-desc">Honeywell rules + SQLFluff</div>
+                </div>
+                <div class="component" onclick="showDetail('assistant')">
+                    <div class="component-icon">💬</div>
+                    <div class="component-name">Assistant Panel</div>
+                    <div class="component-desc">Interactive chat interface</div>
+                </div>
+                <div class="component" onclick="showDetail('recommendations')">
+                    <div class="component-icon">💡</div>
+                    <div class="component-name">Recommendations</div>
+                    <div class="component-desc">Tree view with quick fixes</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrow">▼</div>
+
+        <!-- Core Services Layer -->
+        <div class="layer">
+            <div class="layer-title">⚙️ Core Services</div>
+            <div class="components">
+                <div class="component" onclick="showDetail('gateway')">
+                    <div class="component-icon">🔀</div>
+                    <div class="component-name">LLM Gateway</div>
+                    <div class="component-desc">Intelligent request routing</div>
+                </div>
+                <div class="component" onclick="showDetail('sanitizer')">
+                    <div class="component-icon">🛡️</div>
+                    <div class="component-name">Data Sanitizer</div>
+                    <div class="component-desc">PII detection & masking</div>
+                </div>
+                <div class="component" onclick="showDetail('chunker')">
+                    <div class="component-icon">📦</div>
+                    <div class="component-name">SQL Chunker</div>
+                    <div class="component-desc">Large file processing</div>
+                </div>
+                <div class="component" onclick="showDetail('auth')">
+                    <div class="component-icon">🔐</div>
+                    <div class="component-name">Azure OAuth</div>
+                    <div class="component-desc">Token management</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrow">▼</div>
+
+        <!-- LLM Providers Layer -->
+        <div class="layer">
+            <div class="layer-title">🤖 LLM Providers</div>
+            <div class="provider-grid">
+                <div class="provider primary" onclick="showDetail('cortex')">
+                    <div class="component-icon">❄️</div>
+                    <div class="component-name">Snowflake Cortex</div>
+                    <div class="component-desc">Llama 3.1 70B</div>
+                    <span class="provider-label">PRIMARY</span>
+                </div>
+                <div class="provider secondary" onclick="showDetail('cortex-agent')">
+                    <div class="component-icon">🔍</div>
+                    <div class="component-name">Cortex Agent</div>
+                    <div class="component-desc">Query history analysis</div>
+                    <span class="provider-label">ANALYTICS</span>
+                </div>
+                <div class="provider fallback" onclick="showDetail('claude')">
+                    <div class="component-icon">🧠</div>
+                    <div class="component-name">Claude API</div>
+                    <div class="component-desc">Complex analysis</div>
+                    <span class="provider-label">FALLBACK</span>
+                </div>
+                <div class="provider restricted" onclick="showDetail('llama')">
+                    <div class="component-icon">🦙</div>
+                    <div class="component-name">Local Llama</div>
+                    <div class="component-desc">CodeLlama 13B</div>
+                    <span class="provider-label">RESTRICTED</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Flow Diagram -->
+        <div class="flow-diagram">
+            <div class="flow-step">
+                <div class="flow-step-icon">📄</div>
+                <div>SQL Input</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="flow-step-icon">🔍</div>
+                <div>Analyze</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="flow-step-icon">🛡️</div>
+                <div>Classify</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="flow-step-icon">🔀</div>
+                <div>Route</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="flow-step-icon">🤖</div>
+                <div>Process</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-step">
+                <div class="flow-step-icon">💡</div>
+                <div>Results</div>
+            </div>
+        </div>
+
+        <!-- Detail Panel -->
+        <div class="detail-panel" id="detailPanel">
+            <h3 class="detail-title" id="detailTitle">Component Details</h3>
+            <div class="detail-content" id="detailContent"></div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #10b981;"></div>
+                <span>Primary Provider</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #f59e0b;"></div>
+                <span>Analytics</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #6366f1;"></div>
+                <span>Fallback</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #ef4444;"></div>
+                <span>Restricted Data Only</span>
+            </div>
+            <div class="security-badge">
+                🔒 SOC 2 Compliant Architecture
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const details = {
+            editor: {
+                title: '📝 SQL Editor Integration',
+                content: `
+                    <div class="detail-section">
+                        <h4>Features</h4>
+                        <ul>
+                            <li>Snowflake SQL syntax highlighting</li>
+                            <li>IntelliSense for tables & columns</li>
+                            <li>Inline warnings for violations</li>
+                            <li>Hover documentation</li>
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <h4>Keyboard Shortcuts</h4>
+                        <ul>
+                            <li>Ctrl+Shift+A: Analyze</li>
+                            <li>Ctrl+Shift+O: Optimize</li>
+                            <li>Ctrl+Shift+F: Format</li>
+                        </ul>
+                    </div>
+                `
+            },
+            standards: {
+                title: '✅ Standards Checker',
+                content: `
+                    <div class="detail-section">
+                        <h4>Honeywell Rules</h4>
+                        <ul>
+                            <li>HW001: Table prefix validation</li>
+                            <li>HW002: Column naming (snake_case)</li>
+                            <li>HW003: Audit columns required</li>
+                            <li>HW004: Transaction handling</li>
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <h4>SQLFluff Integration</h4>
+                        <ul>
+                            <li>Snowflake dialect</li>
+                            <li>120 char line limit</li>
+                            <li>UPPERCASE keywords</li>
+                            <li>Auto-fix on save</li>
+                        </ul>
+                    </div>
+                `
+            },
+            gateway: {
+                title: '🔀 LLM Gateway',
+                content: `
+                    <div class="detail-section">
+                        <h4>Routing Logic</h4>
+                        <ul>
+                            <li>Public → Any provider</li>
+                            <li>Internal → Cortex, Azure, Local</li>
+                            <li>Confidential → Cortex, Local</li>
+                            <li>Restricted → Local only</li>
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <h4>Features</h4>
+                        <ul>
+                            <li>Automatic fallback chain</li>
+                            <li>Response caching (1 hour)</li>
+                            <li>Quota management</li>
+                            <li>Usage analytics</li>
+                        </ul>
+                    </div>
+                `
+            },
+            sanitizer: {
+                title: '🛡️ Data Sanitizer',
+                content: `
+                    <div class="detail-section">
+                        <h4>Detection Patterns</h4>
+                        <ul>
+                            <li>SSN: XXX-XX-XXXX</li>
+                            <li>Credit Cards: 16 digits</li>
+                            <li>API Keys: key=value patterns</li>
+                            <li>Employee IDs: XX######</li>
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <h4>Actions</h4>
+                        <ul>
+                            <li>Auto-classification</li>
+                            <li>Masking before external calls</li>
+                            <li>Audit logging</li>
+                            <li>User notification</li>
+                        </ul>
+                    </div>
+                `
+            },
+            chunker: {
+                title: '📦 SQL Chunker',
+                content: `
+                    <div class="detail-section">
+                        <h4>Capabilities</h4>
+                        <ul>
+                            <li>Handles 2K-10K+ line files</li>
+                            <li>CTE extraction & ordering</li>
+                            <li>Dependency graph building</li>
+                            <li>Context preservation</li>
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <h4>Analysis Flow</h4>
+                        <ul>
+                            <li>Parse → Chunk → Analyze</li>
+                            <li>Parallel chunk processing</li>
+                            <li>Conflict resolution</li>
+                            <li>Result synthesis</li>
+                        </ul>
+                    </div>
+                `
+            },
+            cortex: {
+                title: '❄️ Snowflake Cortex',
+                content: `
+                    <div class="detail-section">
+                        <h4>Configuration</h4>
+                        <ul>
+                            <li>Model: Llama 3.1 70B</li>
+                            <li>Max tokens: 4096</li>
+                            <li>Temperature: 0.3</li>
+                            <li>Latency: ~2s</li>
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <h4>Use Cases</h4>
+                        <ul>
+                            <li>SQL optimization</li>
+                            <li>Code review</li>
+                            <li>Documentation generation</li>
+                            <li>General assistance</li>
+                        </ul>
+                    </div>
+                `
+            },
+            llama: {
+                title: '🦙 Local Llama',
+                content: `
+                    <div class="detail-section">
+                        <h4>Configuration</h4>
+                        <ul>
+                            <li>Model: CodeLlama 13B</li>
+                            <li>Endpoint: localhost:11434</li>
+                            <li>No data leaves on-prem</li>
+                            <li>Unlimited quota</li>
+                        </ul>
+                    </div>
+                    <div class="detail-section">
+                        <h4>When Used</h4>
+                        <ul>
+                            <li>Restricted data detected</li>
+                            <li>Cortex unavailable</li>
+                            <li>Quota exceeded</li>
+                            <li>User preference</li>
+                        </ul>
+                    </div>
+                `
+            }
+        };
+
+        function showDetail(key) {
+            const detail = details[key];
+            if (!detail) return;
+
+            document.querySelectorAll('.component').forEach(c => c.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            const panel = document.getElementById('detailPanel');
+            document.getElementById('detailTitle').textContent = detail.title;
+            document.getElementById('detailContent').innerHTML = detail.content;
+            panel.classList.add('visible');
+        }
+    </script>
+</body>
+</html>
